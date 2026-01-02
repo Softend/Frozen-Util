@@ -1,0 +1,62 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+}
+
+group = 'kr.endsoft'
+version = '1.0-SNAPSHOT'
+
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'endsoft'
+        url = 'http://192.168.0.34:8081/repository/maven-snapshots/'
+        allowInsecureProtocol = true
+    }
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    compileOnly "org.projectlombok:lombok:1.18.34"
+    compileOnly 'io.papermc.paper:paper-api:1.20-R0.1-SNAPSHOT'
+    implementation 'kr.endsoft:SoftendLib:1.0.2-SNAPSHOT'
+    annotationProcessor "org.projectlombok:lombok:1.18.34"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+        }
+    }
+
+    repositories {
+        maven {
+            url "http://192.168.0.34:8081/repository/maven-snapshots/"
+            allowInsecureProtocol = true
+            credentials {
+                username 'admin'
+                password 'nexus!12'
+            }
+        }
+    }
+}
+
+jar {
+    destinationDirectory = file("buildpath")
+}
+
+wrapper {
+    gradleVersion = "8.0"
+    distributionType = Wrapper.DistributionType.ALL
+}
